@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://c60u46xr1viwb"]
+
+[ext_resource type="PackedScene" uid="uid://dw14p67vlc4ym" path="res://source/Coin.glb" id="1_7xn1b"]
+[ext_resource type="Script" uid="uid://3yte8j74tger" path="res://moeda.gd" id="1_jvmwt"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_qldi2"]
+height = 0.22142982
+radius = 0.4
+
+[node name="moeda" type="Area3D" unique_id=1639010965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055713117, 0)
+script = ExtResource("1_jvmwt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1659725676]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.01, 0, -0.004)
+shape = SubResource("CylinderShape3D_qldi2")
+
+[node name="Coin2" parent="." unique_id=579132207 instance=ExtResource("1_7xn1b")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 0, 0, 0)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
